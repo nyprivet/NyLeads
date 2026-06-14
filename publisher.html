@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NyleadsTeam — TikTok Publisher</title>
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #13161e;
+      --card: #191c27;
+      --border: #252936;
+      --text: #e8eaf0;
+      --muted: #7a7f94;
+      --primary: #4f7cff;
+      --primary-dark: #3a63e0;
+      --accent: #00d4aa;
+      --danger: #ff5c6e;
+      --success: #00d4aa;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Inter, -apple-system, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-name span {
+      color: var(--primary);
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      margin-left: 24px;
+      transition: color 0.15s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .page-header {
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+
+    .page-header h1 span { color: var(--primary); }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 560px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .grid.full { grid-template-columns: 1fr; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .connection-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .connection-badge.connected {
+      border-color: rgba(0, 212, 170, 0.3);
+      background: rgba(0, 212, 170, 0.07);
+      color: var(--accent);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      display: inline-block;
+      margin-right: 8px;
+    }
+
+    .dot.active { background: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,170,0.2); }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.15);
+    }
+
+    select option { background: var(--card); }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .checks { display: grid; gap: 8px; margin-top: 6px; }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .check:hover { border-color: var(--primary); }
+    .check input { width: auto; background: none; border: none; padding: 0; cursor: pointer; }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s, opacity 0.12s;
+    }
+
+    button:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-accent { background: rgba(0,212,170,0.12); color: var(--accent); border: 1px solid rgba(0,212,170,0.25); }
+
+    .connect-btn {
+      width: 100%;
+      justify-content: center;
+      border-radius: 14px;
+      padding: 13px;
+      font-size: 15px;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .status.success {
+      color: var(--accent);
+      border-color: rgba(0,212,170,0.25);
+      background: rgba(0,212,170,0.07);
+    }
+
+    .status.error {
+      color: var(--danger);
+      border-color: rgba(255,92,110,0.25);
+      background: rgba(255,92,110,0.07);
+    }
+
+    .scopes-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .scope-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .scope-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: rgba(79,124,255,0.1);
+      border-radius: 6px;
+      padding: 3px 8px;
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .scope-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .notice {
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(79,124,255,0.2);
+      background: rgba(79,124,255,0.06);
+      color: #8ba4ff;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 14px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 32px 0 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .topbar { padding: 0 16px; }
+      .page { padding: 32px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-box">N</div>
+      <div class="brand-name">Nyleads<span>Team</span></div>
+    </div>
+    <nav>
+      <a href="./index.html">Home</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+    </nav>
+  </div>
+
+  <div class="page">
+
+    <div class="page-header">
+      <h1>TikTok <span>Publisher</span></h1>
+      <p>Connect your TikTok account and publish original NyleadsTeam advertising content via the TikTok Content Posting API.</p>
+    </div>
+
+    <div class="grid" style="margin-bottom: 20px;">
+
+      <!-- Connection Card -->
+      <div class="card">
+        <div class="card-title">Account Connection</div>
+
+        <div id="connectionBox" class="connection-badge">
+          <span><span class="dot"></span>Not connected</span>
+        </div>
+
+        <a id="connectButton" class="btn-primary connect-btn button" href="#" style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; border-radius:14px; padding:13px; font-weight:700; font-size:15px;">
+          Connect TikTok Account
+        </a>
+
+        <div class="notice">
+          For sandbox testing, add a TikTok account as a Target User. For unaudited Direct Post testing, use a private account with privacy level <strong>SELF_ONLY</strong>.
+        </div>
+
+        <div class="notice" style="margin-top:10px;">
+          All media published through this interface is original NyleadsTeam advertising content. We do not repost third-party copyrighted material.
+        </div>
+      </div>
+
+      <!-- Scopes Card -->
+      <div class="card">
+        <div class="card-title">API Scopes Used</div>
+        <div class="scopes-grid">
+          <div class="scope-item">
+            <span class="scope-tag">Login Kit</span>
+            <span class="scope-desc">Triggered when the user clicks "Connect TikTok Account" and completes TikTok OAuth authorization.</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-tag">user.info.basic</span>
+            <span class="scope-desc">Used to identify the connected TikTok account after authorization.</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-tag">video.publish</span>
+            <span class="scope-desc">Used by the "Publish" button to post content directly to TikTok.</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-tag">video.upload</span>
+            <span class="scope-desc">Used by "Upload as Draft" so the user can review before publishing inside TikTok.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Post Settings -->
+    <div class="card grid full">
+      <div class="card-title">Post Settings</div>
+
+      <div class="grid">
+        <div>
+          <div class="form-group">
+            <label>Video URL</label>
+            <input id="videoUrl" type="url" value="your_token" />
+            <div class="hint">Public HTTPS video URL. Domain must be verified in TikTok Developer Portal if using PULL_FROM_URL.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Caption</label>
+            <textarea id="caption">Grow your business with targeted advertising that actually converts. #ads #marketing #leads</textarea>
+          </div>
+        </div>
+
+        <div>
+          <div class="form-group">
+            <label>Privacy Level</label>
+            <select id="privacyLevel">
+              <option value="SELF_ONLY" selected>SELF_ONLY</option>
+              <option value="FOLLOWER_OF_CREATOR">FOLLOWER_OF_CREATOR</option>
+              <option value="MUTUAL_FOLLOW_FRIENDS">MUTUAL_FOLLOW_FRIENDS</option>
+              <option value="PUBLIC_TO_EVERYONE">PUBLIC_TO_EVERYONE</option>
+            </select>
+            <div class="hint">In production, populate from TikTok creator_info/query response.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Content Category</label>
+            <select id="contentType">
+              <option>Advertising</option>
+              <option>Lead Generation</option>
+              <option>Brand Awareness</option>
+              <option>Performance Marketing</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Interaction Settings</label>
+            <div class="checks">
+              <label class="check">
+                <input id="disableComment" type="checkbox" />
+                Disable comments
+              </label>
+              <label class="check">
+                <input id="disableDuet" type="checkbox" checked />
+                Disable duet
+              </label>
+              <label class="check">
+                <input id="disableStitch" type="checkbox" checked />
+                Disable stitch
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-accent" type="button" onclick="queryCreatorInfo()">Query Creator Info</button>
+        <button class="btn-secondary" type="button" onclick="uploadDraft()">Upload as Draft</button>
+        <button class="btn-primary" type="button" onclick="publishVideo()">Publish to TikTok</button>
+      </div>
+
+      <div id="status" class="status">Ready. Connect your TikTok account first, then configure settings and publish.</div>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 NyleadsTeam. All rights reserved. &nbsp;·&nbsp;
+    <a href="./privacy.html" style="color:inherit;">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="./terms.html" style="color:inherit;">Terms of Use</a>
+  </footer>
+
+  <script>
+    const TIKTOK_CLIENT_KEY = "your_client_key";
+    const REDIRECT_URI = "your_redirect_uri";
+
+    const CREATOR_INFO_URL = "your_creator_info_endpoint";
+    const PUBLISH_URL = "your_publish_endpoint";
+    const UPLOAD_DRAFT_URL = "your_upload_draft_endpoint";
+
+    const SCOPES = ["user.info.basic", "video.publish", "video.upload"].join(",");
+    const state = typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : String(Date.now());
+
+    function buildAuthUrl() {
+      const params = new URLSearchParams({
+        client_key: TIKTOK_CLIENT_KEY,
+        scope: SCOPES,
+        response_type: "code",
+        redirect_uri: REDIRECT_URI,
+        state
+      });
+      return `https://www.tiktok.com/v2/auth/authorize/?${params.toString()}`;
+    }
+
+    function getPayload(mode) {
+      return {
+        mode,
+        source: "PULL_FROM_URL",
+        video_url: document.getElementById("videoUrl").value.trim(),
+        post_info: {
+          title: document.getElementById("caption").value.trim(),
+          privacy_level: document.getElementById("privacyLevel").value,
+          disable_comment: document.getElementById("disableComment").checked,
+          disable_duet: document.getElementById("disableDuet").checked,
+          disable_stitch: document.getElementById("disableStitch").checked,
+          video_cover_timestamp_ms: 1000
+        },
+        content_category: document.getElementById("contentType").value
+      };
+    }
+
+    function setStatus(msg, type = "") {
+      const el = document.getElementById("status");
+      el.textContent = msg;
+      el.className = `status ${type}`.trim();
+    }
+
+    async function callEndpoint(url, payload, successMsg) {
+      setStatus("Sending request...");
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const text = await res.text();
+        if (!res.ok) throw new Error(text || `HTTP ${res.status}`);
+        setStatus(`${successMsg}\n\nResponse:\n${text || "OK"}`, "success");
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "error");
+      }
+    }
+
+    function queryCreatorInfo() {
+      callEndpoint(CREATOR_INFO_URL, { action: "creator_info_query" }, "Creator info fetched successfully.");
+    }
+
+    function publishVideo() {
+      callEndpoint(PUBLISH_URL, getPayload("direct_publish"), "Publish request sent via Content Posting API (video.publish).");
+    }
+
+    function uploadDraft() {
+      callEndpoint(UPLOAD_DRAFT_URL, getPayload("upload_draft"), "Draft upload sent via Content Posting API (video.upload).");
+    }
+
+    function init() {
+      document.getElementById("connectButton").href = buildAuthUrl();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("connected") === "1" || params.get("connected") === "true") {
+        const username = params.get("username") || params.get("display_name") || "TikTok user";
+        const box = document.getElementById("connectionBox");
+        box.className = "connection-badge connected";
+        box.innerHTML = `<span><span class="dot active"></span>${escHtml(username)}</span><span>✓ Connected</span>`;
+        setStatus("TikTok account connected. You can now query creator info, upload a draft, or publish.", "success");
+      }
+    }
+
+    function escHtml(v) {
+      return String(v)
+        .replace(/&/g,"&amp;").replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
